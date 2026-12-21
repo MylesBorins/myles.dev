@@ -10,6 +10,10 @@ function esc(str) {
     .replaceAll('"', '&quot;');
 }
 
+function renderRefs(references = []) {
+  return references.map((ref) => `            <li><a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label)}</a></li>`).join('\n');
+}
+
 function renderHubCards() {
   return EXHIBITS.map((ex) => `          <li>
             <a class="hub-card" href="/illusions/${ex.slug}/" data-route="${ex.slug}">
@@ -119,6 +123,16 @@ ${renderHubCards()}
         <section class="panel" aria-label="Psychoacoustic explanation">
           <h3 class="panel-heading">HOW YOUR BRAIN GETS TRICKED</h3>
           <p id="exhibit-science" class="science-copy">${isSubpage ? esc(exhibit.science) : ''}</p>
+        </section>
+
+        <section class="panel" aria-label="History and references">
+          <h3 class="panel-heading">HISTORY &amp; ATTRIBUTION</h3>
+          <p id="exhibit-creator" class="creator-line">${isSubpage ? `Attributed to: ${esc(exhibit.creator)}` : ''}</p>
+          <p id="exhibit-history" class="science-copy">${isSubpage ? esc(exhibit.history) : ''}</p>
+          <h4 class="refs-heading">REFERENCES</h4>
+          <ul id="exhibit-refs" class="refs-list">
+${isSubpage ? renderRefs(exhibit.references) : ''}
+          </ul>
         </section>
 
         <nav id="pager" class="pager" aria-label="Exhibit pagination"></nav>

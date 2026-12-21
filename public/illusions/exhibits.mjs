@@ -27,7 +27,20 @@ export const EXHIBITS = [
     headphones: false,
     defaults: { pixels: 0, autoClimb: true, hardClip: true },
     science:
-      'Like Zeno\'s dichotomy paradox in pitch space, ten square waves spaced 0.1111 Hz apart climb at a flat +0.01 Hz per pixel. Because human pitch is logarithmic, every octave takes twice as much scrolling as the last (4k, 8k, 16k, 32k px) — so it feels endlessly rising while hard-clipping and 1 Hz phase beating morph the crunch.'
+      'Like Zeno\'s dichotomy paradox in pitch space, ten square waves spaced 0.1111 Hz apart climb at a flat +0.01 Hz per pixel. Because human pitch is logarithmic, every octave takes twice as much scrolling as the last (4k, 8k, 16k, 32k px) — so it feels endlessly rising while hard-clipping and 1 Hz phase beating morph the crunch.',
+    creator: 'Zeno of Elea (~450 BCE) · Myles Borins (2019, myles.dev)',
+    history:
+      'Zeno of Elea\'s dichotomy paradox (~450 BCE) argues that to reach a destination you must first cover half the distance, then half of what remains, forever. In 2019, while trying to code a Shepard tone for myles.dev, Myles Borins wired ten slightly detuned Web Audio square waves linearly to scroll depth (+0.01 Hz/px). Because human pitch perception is logarithmic (Weber-Fechner scaling), every octave takes twice as much scrolling as the last — accidentally building an audible Zeno\'s paradox.',
+    references: [
+      {
+        label: 'Huggett, N. — "Zeno\'s Paradoxes", Stanford Encyclopedia of Philosophy',
+        url: 'https://plato.stanford.edu/entries/paradox-zeno/'
+      },
+      {
+        label: 'Borins, M. (2019) — Original myles.dev Web Audio synth source on GitHub',
+        url: 'https://github.com/mylesborins/myles.dev'
+      }
+    ]
   },
   {
     id: 'shepard',
@@ -42,7 +55,20 @@ export const EXHIBITS = [
     headphones: false,
     defaults: { mode: 'glissando', direction: 1, rate: 0.08 },
     science:
-      'Nine pure sine waves spaced exactly one octave apart (13.75 Hz to 7,040 Hz) glide continuously inside a sample-accurate AudioWorklet with per-partial phase accumulation. A fixed Gaussian loudness envelope centered at 311 Hz keeps the spectral centroid stationary while partials vanish silently at one edge and re-enter at the other.'
+      'Nine pure sine waves spaced exactly one octave apart (13.75 Hz to 7,040 Hz) glide continuously inside a sample-accurate AudioWorklet with per-partial phase accumulation. A fixed Gaussian loudness envelope centered at 311 Hz keeps the spectral centroid stationary while partials vanish silently at one edge and re-enter at the other.',
+    creator: 'Roger N. Shepard (1964, Bell Labs) · Jean-Claude Risset (1969, Bell Labs)',
+    history:
+      'Cognitive psychologist Roger Shepard first synthesized the discrete 12-step endless scale at Bell Labs in 1964 on an IBM 7090 mainframe using Max Mathews\'s MUSIC III, proving that pitch has a circular dimension (chroma) separate from pitch height. French composer and physicist Jean-Claude Risset — also at Bell Labs — generalized it in 1969 into a smooth, continuous glissando, an effect later popularized by Koji Kondo (Super Mario 64\'s endless staircase) and Hans Zimmer (Dunkirk).',
+    references: [
+      {
+        label: 'Shepard, R. N. (1964). "Circularity in Judgments of Relative Pitch." J. Acoust. Soc. Am. 36(12), 2346–2353',
+        url: 'https://doi.org/10.1121/1.1919362'
+      },
+      {
+        label: 'Risset, J.-C. (1969). "Pitch control and pitch paradoxes demonstrated with computer-synthesized sounds." J. Acoust. Soc. Am. 46(1A), 88',
+        url: 'https://doi.org/10.1121/1.1973626'
+      }
+    ]
   },
   {
     id: 'rhythm-to-pitch',
@@ -57,7 +83,24 @@ export const EXHIBITS = [
     headphones: false,
     defaults: { rateHz: 2.5, ratioNum: 3, ratioDen: 2, autoAccel: true },
     science:
-      'Rhythm and harmony are the exact same physical phenomenon separated only by speed. Two identical 1.5 ms impulse trains clicking in a 3:2 polyrhythm sound like two drums below ~15 Hz, blur into a low buzz around 20 Hz, and fuse into a genuine Perfect Fifth chord (or Major Third at 5:4!) above 40 Hz — with zero synthetic sine-wave crossfade.'
+      'Rhythm and harmony are the exact same physical phenomenon separated only by speed. Two identical 1.5 ms impulse trains clicking in a 3:2 polyrhythm sound like two drums below ~15 Hz, blur into a low buzz around 20 Hz, and fuse into a genuine Perfect Fifth chord (or Major Third at 5:4!) above 40 Hz — with zero synthetic sine-wave crossfade.',
+    creator: 'Robert Hooke (1681) · Félix Savart (1830) · Henry Cowell (1930) · Karlheinz Stockhausen (1957–60)',
+    history:
+      'Spinning toothed brass wheels built by Robert Hooke (1681) and refined by French physicist Félix Savart (1830) first showed that rapid mechanical clicks fuse into pitch. American composer Henry Cowell\'s New Musical Resources (1930) formalized the exact equivalence between polyrhythmic ratios and harmonic intervals (leading to the Rhythmicon with Léon Theremin), and Karlheinz Stockhausen\'s 1957 essay "...wie die Zeit vergeht..." and electronic work Kontakte (1959–60) made the rhythm-to-pitch threshold a cornerstone of electronic music.',
+    references: [
+      {
+        label: 'Cowell, H. (1930). New Musical Resources. Alfred A. Knopf (Overview)',
+        url: 'https://en.wikipedia.org/wiki/New_Musical_Resources'
+      },
+      {
+        label: 'Stockhausen, K. (1957 / 1959–60). "...wie die Zeit vergeht..." & Kontakte (Overview)',
+        url: 'https://en.wikipedia.org/wiki/Kontakte_(Stockhausen)'
+      },
+      {
+        label: 'Savart wheel — Robert Hooke (1681) & Félix Savart (1830)',
+        url: 'https://en.wikipedia.org/wiki/Savart_wheel'
+      }
+    ]
   },
   {
     id: 'risset-rhythm',
@@ -72,7 +115,20 @@ export const EXHIBITS = [
     headphones: false,
     defaults: { direction: 1, speed: 4.0, pattern: 'pulse', solo: false },
     science:
-      'Five sample-locked copies of the exact same rhythm run simultaneously at 1x, 2x, 4x, 8x, and 16x speed under a tight Gaussian loudness bell centered at 130 BPM. Because every beat of a slower layer lands on the exact same microsecond as every second beat of the layer above it, your brain fuses them into one beat that accelerates forever — toggle "Solo 1 Layer" to hear a single layer fade out and restart!'
+      'Five sample-locked copies of the exact same rhythm run simultaneously at 1x, 2x, 4x, 8x, and 16x speed under a tight Gaussian loudness bell centered at 130 BPM. Because every beat of a slower layer lands on the exact same microsecond as every second beat of the layer above it, your brain fuses them into one beat that accelerates forever — toggle "Solo 1 Layer" to hear a single layer fade out and restart!',
+    creator: 'Jean-Claude Risset (1986)',
+    history:
+      'Nearly two decades after creating the continuous Shepard-Risset pitch glissando at Bell Labs, French composer and physicist Jean-Claude Risset introduced its temporal analog in 1986: applying the same bell-curve octave crossfade to tempo instead of frequency so a rhythm accelerates or decelerates endlessly in place. Computer music researcher Dan Stowell (2011) later formalized real-time analytical scheduling for eternal accelerando drum loops.',
+    references: [
+      {
+        label: 'Risset, J.-C. (1986). "Pitch and rhythm paradoxes: Comments on \'Auditory paradox based on fractal waveform\'." J. Acoust. Soc. Am. 80(3), 961–962',
+        url: 'https://doi.org/10.1121/1.393919'
+      },
+      {
+        label: 'Stowell, D. (2011). "Scheduling and Composing with Risset Eternal Accelerando Rhythms." Proc. ICMC 2011 (via Risset rhythm overview)',
+        url: 'https://en.wikipedia.org/wiki/Jean-Claude_Risset#Risset_rhythm'
+      }
+    ]
   },
   {
     id: 'tritone',
@@ -87,7 +143,20 @@ export const EXHIBITS = [
     headphones: false,
     defaults: { pitchClass: 9, loop: true },
     science:
-      'Because Shepard tones contain every octave equally under a fixed spectral envelope, jumping by an exact tritone (6 semitones — half an octave) is physically neither up nor down. Your brain resolves the ambiguity using an internal pitch template often shaped by your native dialect and vocal range.'
+      'Because Shepard tones contain every octave equally under a fixed spectral envelope, jumping by an exact tritone (6 semitones — half an octave) is physically neither up nor down. Your brain resolves the ambiguity using an internal pitch template often shaped by your native dialect and vocal range.',
+    creator: 'Diana Deutsch (1986, UC San Diego)',
+    history:
+      'Cognitive psychologist Diana Deutsch discovered the tritone paradox in 1986 at the University of California, San Diego while studying Shepard tones. Defying the textbook assumption that transposing a melody preserves its direction, transposing a tritone pair flips whether a listener hears it ascend or descend — and Deutsch\'s landmark 1991 study showed that listeners\' flip points correlate with their native language and regional dialect (such as California vs. southern England).',
+    references: [
+      {
+        label: 'Deutsch, D. (1986). "A musical paradox." Music Perception 3(3), 275–280',
+        url: 'https://doi.org/10.2307/40285337'
+      },
+      {
+        label: 'Deutsch, D. (1991). "The tritone paradox: An influence of language on music perception." Music Perception 8(4), 335–347',
+        url: 'https://doi.org/10.2307/40285517'
+      }
+    ]
   },
   {
     id: 'streaming',
@@ -102,6 +171,23 @@ export const EXHIBITS = [
     headphones: false,
     defaults: { rate: 5.5, semitones: 4 },
     science:
-      'A repeating A-B-A-(rest) pattern sounds like a single galloping rhythm when A and B are close in pitch or slow. Increase the pitch separation or speed and your auditory system can no longer bind them together, snapping the sequence into two independent streams: A-A-A- and -B---B-.'
+      'A repeating A-B-A-(rest) pattern sounds like a single galloping rhythm when A and B are close in pitch or slow. Increase the pitch separation or speed and your auditory system can no longer bind them together, snapping the sequence into two independent streams: A-A-A- and -B---B-.',
+    creator: 'George A. Miller & George A. Heise (1950) · Leon van Noorden (1975) · Albert S. Bregman (1990)',
+    history:
+      'Centuries before psychoacoustics, J.S. Bach exploited this "implied polyphony" in his solo violin and cello suites (1720s) to make one instrument sound like two interwoven voices. George A. Miller and George A. Heise (1950) first quantified the "trill threshold," Leon van Noorden\'s 1975 Eindhoven dissertation mapped the exact A-B-A-(rest) galloping coherence and fission boundaries recreated here, and Albert S. Bregman unified the field in Auditory Scene Analysis (1990).',
+    references: [
+      {
+        label: 'Miller, G. A. & Heise, G. A. (1950). "The trill threshold." J. Acoust. Soc. Am. 22(5), 637–638',
+        url: 'https://doi.org/10.1121/1.1906663'
+      },
+      {
+        label: 'van Noorden, L. P. A. S. (1975). Temporal Coherence in the Perception of Tone Sequences (Ph.D. dissertation, TU Eindhoven)',
+        url: 'https://doi.org/10.6100/IR152538'
+      },
+      {
+        label: 'Bregman, A. S. (1990). Auditory Scene Analysis: The Perceptual Organization of Sound. MIT Press',
+        url: 'https://doi.org/10.7551/mitpress/1486.001.0001'
+      }
+    ]
   }
 ];

@@ -367,6 +367,36 @@ a {
   overflow-wrap: break-word;
 }
 
+.creator-line {
+  margin: 0 0 0.55rem;
+  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+.refs-heading {
+  margin: 1rem 0 0.45rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.refs-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.94rem;
+}
+
+.refs-list a {
+  overflow-wrap: break-word;
+}
+
 /* Prev / All / Next Exhibit Pager */
 .pager {
   margin-top: 1.2rem;

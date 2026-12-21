@@ -46,6 +46,9 @@ const exhibitListEl = document.getElementById('exhibit-list');
 const titleEl = document.getElementById('exhibit-title');
 const taglineEl = document.getElementById('exhibit-tagline');
 const scienceEl = document.getElementById('exhibit-science');
+const creatorEl = document.getElementById('exhibit-creator');
+const historyEl = document.getElementById('exhibit-history');
+const refsEl = document.getElementById('exhibit-refs');
 const badgeEl = document.getElementById('headphone-badge');
 const playBtn = document.getElementById('play-btn');
 const asciiStage = document.getElementById('ascii-stage');
@@ -630,6 +633,21 @@ function applyRoute(slug) {
   titleEl.textContent = target.title;
   taglineEl.textContent = target.tagline;
   scienceEl.textContent = target.science;
+  if (creatorEl) creatorEl.textContent = `Attributed to: ${target.creator}`;
+  if (historyEl) historyEl.textContent = target.history;
+  if (refsEl) {
+    refsEl.replaceChildren();
+    for (const ref of (target.references || [])) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = ref.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = ref.label;
+      li.appendChild(a);
+      refsEl.appendChild(li);
+    }
+  }
   badgeEl.hidden = !target.headphones;
 
   renderNavAndPager();
