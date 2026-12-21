@@ -13,46 +13,65 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
-import { init, stepOscillators } from './audio.mjs';
-import { initScroll, stepScroll } from './infinite-scroll.mjs';
+import { init, stepOscillators, toggleMute, setMuted } from './audio.mjs';
+import { initScroll, ensureScrollRunway, updateCrawl } from './infinite-scroll.mjs';
 
-let audioContext;
+let audioContext = null;
 
 const start = document.getElementById('start');
+const audioToggle = document.getElementById('audio-toggle');
 
 let lastY = 0;
-let maxY = 0;
 let clicks = 0;
+
+function updateMuteButton(muted) {
+  audioToggle.textContent = muted ? '🔇 Unmute' : '🔊 Mute';
+}
 
 function firstClick() {
   document.body.classList.add('confirming');
-  start.style['width'] = '40%';
-  start.style['margin-left'] = '30%';
-  start.style['font-size'] = '20px';
   start.textContent = '⚠️ Are you sure? ⚠️';
   clicks++;
-  initScroll();
 }
 
 function secondClick() {
   document.body.classList.remove('confirming');
-  start.style['display'] = 'none';
+  start.hidden = true;
+  initScroll();
+  lastY = window.scrollY;
   audioContext = init();
   clicks++;
+
+  audioToggle.hidden = false;
+  updateMuteButton(false);
+  audioToggle.focus();
 }
 
-start.onclick = function onclick() {
+start.addEventListener('click', () => {
   if (!clicks) firstClick();
-  else if (clicks === 1) secondClick();  
-};
+  else if (clicks === 1) secondClick();
+});
 
-document.body.onscroll = function onscroll() {
+audioToggle.addEventListener('click', () => {
+  const muted = toggleMute();
+  updateMuteButton(muted);
+});
+
+window.addEventListener('scroll', () => {
+  const currentY = window.scrollY;
+  const diff = currentY - lastY;
+  lastY = currentY;
+
+  ensureScrollRunway();
+
   if (!audioContext) return;
-  const diff = window.scrollY - lastY;
-  lastY = window.scrollY;
-  if (lastY > maxY) {
-    maxY = lastY;
-    stepScroll();
-  }
   stepOscillators(diff);
-};
+}, { passive: true });
+
+window.addEventListener('resize', updateCrawl, { passive: true });
+
+window.addEventListener('pagehide', () => {
+  if (!audioContext) return;
+  setMuted(true);
+  updateMuteButton(true);
+});

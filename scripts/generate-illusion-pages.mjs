@@ -1,0 +1,150 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { EXHIBITS } from '../public/illusions/exhibits.mjs';
+
+function esc(str) {
+  return str
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function renderHubCards(prefix) {
+  return EXHIBITS.map((ex) => `          <li>
+            <a class="hub-card" href="${prefix}${ex.slug}/" data-route="${ex.slug}">
+              <span class="hub-num">${esc(ex.num)}</span>
+              <h2>${esc(ex.title)}</h2>
+              <pre class="hub-glyph" aria-hidden="true">${esc(ex.glyph)}</pre>
+              <p>${esc(ex.cardCopy)}</p>
+              <span class="hub-cta">OPEN LAB -&gt;</span>
+            </a>
+          </li>`).join('\n');
+}
+
+function renderPage(exhibit = null) {
+  const isSubpage = Boolean(exhibit);
+  const assetPrefix = isSubpage ? '../' : './';
+  const rootHref = isSubpage ? '../../' : '../';
+  const hubHref = isSubpage ? '../' : './';
+
+  const pageTitle = isSubpage
+    ? `${exhibit.title} | Audio Illusions | myles.dev`
+    : 'Audio Illusions Workbench | myles.dev';
+  const description = isSubpage
+    ? exhibit.cardCopy
+    : 'Six pure Web Audio psychoacoustic illusions with real-time ASCII art visualizations.';
+  const canonical = isSubpage
+    ? `https://myles.dev/illusions/${exhibit.slug}/`
+    : 'https://myles.dev/illusions/';
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(pageTitle)}</title>
+  <meta name="description" content="${esc(description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${esc(canonical)}">
+  <meta property="og:title" content="${esc(pageTitle)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(pageTitle)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="${assetPrefix}index.css">
+  <link rel="modulepreload" href="${assetPrefix}index.mjs">
+</head>
+<body${isSubpage ? ` data-exhibit="${exhibit.id}"` : ''}>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <a id="back-to-hub" class="back-link" href="${hubHref}" data-route=""${isSubpage ? '' : ' hidden'}>← All Illusions</a>
+        <a id="back-to-root" class="back-link" href="${rootHref}"${isSubpage ? ' hidden' : ''}>← myles.dev</a>
+        <h1>AUDIO ILLUSIONS WORKBENCH</h1>
+      </div>
+      <div id="master-controls" class="master-controls"${isSubpage ? '' : ' hidden'}>
+        <label for="master-volume">VOL <span id="volume-readout">70%</span></label>
+        <input id="master-volume" type="range" min="0" max="100" value="70">
+      </div>
+    </header>
+
+    <main>
+      <div id="hub-view" class="hub"${isSubpage ? ' hidden' : ''}>
+        <section class="hub-hero">
+          <pre class="hub-banner" aria-hidden="true">┌──────────────────────────────────────────────────────────────────────┐
+│  &lt;--- MYLES.DEV // AUDIO ILLUSIONS WORKBENCH ---&gt;                    │
+│  6 PURE WEB AUDIO ILLUSIONS + LIVE ASCII ART VISUALIZERS             │
+│  ZERO AUDIO FILES · PICK AN EXHIBIT TO BREAK YOUR AUDITORY CORTEX    │
+└──────────────────────────────────────────────────────────────────────┘</pre>
+        </section>
+
+        <nav aria-label="Audio illusion exhibits">
+          <ul class="hub-grid">
+${renderHubCards(assetPrefix)}
+          </ul>
+        </nav>
+      </div>
+
+      <div id="workbench-view" class="workbench"${isSubpage ? '' : ' hidden'}>
+        <nav class="exhibit-nav" aria-label="Audio illusions">
+          <ul id="exhibit-list" class="exhibit-list"></ul>
+        </nav>
+
+        <section class="exhibit-header">
+          <div>
+            <h2 id="exhibit-title">${isSubpage ? esc(exhibit.title) : ''}</h2>
+            <p id="exhibit-tagline" class="tagline">${isSubpage ? esc(exhibit.tagline) : ''}</p>
+          </div>
+          <div class="transport">
+            <span id="headphone-badge" class="badge"${isSubpage && exhibit.headphones ? '' : ' hidden'}>Headphones recommended</span>
+            <button id="play-btn" class="play-btn" type="button">▶ PLAY</button>
+          </div>
+        </section>
+
+        <div id="crt-frame" class="crt-frame">
+          <pre id="ascii-stage" class="ascii-stage" aria-hidden="true"></pre>
+          <p id="sr-status" class="visually-hidden" aria-live="polite"></p>
+        </div>
+
+        <section class="panel" aria-label="Synth controls">
+          <h3 class="panel-heading">CONTROLS</h3>
+          <div id="controls-mount" class="controls-grid"></div>
+        </section>
+
+        <section class="panel" aria-label="Psychoacoustic explanation">
+          <h3 class="panel-heading">HOW YOUR BRAIN GETS TRICKED</h3>
+          <p id="exhibit-science" class="science-copy">${isSubpage ? esc(exhibit.science) : ''}</p>
+        </section>
+
+        <nav id="pager" class="pager" aria-label="Exhibit pagination"></nav>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>100% Web Audio API · Zero audio files · Keys: <kbd>Space</kbd> Play/Stop, <kbd>1</kbd>–<kbd>6</kbd> Switch exhibit</span>
+      <a href="https://github.com/mylesborins/myles.dev">Source on GitHub</a>
+    </footer>
+  </div>
+  <script src="${assetPrefix}index.mjs" type="module"></script>
+</body>
+</html>
+`;
+}
+
+// Write Hub index.html
+await fs.writeFile('public/illusions/index.html', renderPage(null), 'utf8');
+
+// Write each exhibit subpage
+for (const ex of EXHIBITS) {
+  const dir = path.join('public/illusions', ex.slug);
+  await fs.mkdir(dir, { recursive: true });
+  await fs.writeFile(path.join(dir, 'index.html'), renderPage(ex), 'utf8');
+}
+
+console.log(`Generated hub + ${EXHIBITS.length} illusion subpages.`);

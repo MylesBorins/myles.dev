@@ -1,0 +1,523 @@
+/* Unified myles.dev brutalist light/dark theme:
+   Comic Neue + stark monochrome + classic link blue + pure ASCII art */
+:root {
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: #555555;
+  --border: #000000;
+  --border-subtle: #cccccc;
+  --btn-bg: #000000;
+  --btn-fg: #ffffff;
+  --link: #0000ee;
+  --alert: #cc0000;
+  --alert-fg: #ffffff;
+
+  /* Native high-contrast ASCII palette directly on the page background */
+  --ascii-dim: #888888;
+  --ascii-main: #000000;
+  --ascii-accent: #0000ee;
+  --ascii-warm: #8a4b00;
+  --ascii-hot: #cc0000;
+  --ascii-bright: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --fg: #f0f0f0;
+    --muted: #aaaaaa;
+    --border: #f0f0f0;
+    --border-subtle: #333333;
+    --btn-bg: #f0f0f0;
+    --btn-fg: #111111;
+    --link: #aac4ff;
+    --alert: #ff6b6b;
+    --alert-fg: #111111;
+
+    --ascii-dim: #666666;
+    --ascii-main: #f0f0f0;
+    --ascii-accent: #aac4ff;
+    --ascii-warm: #ffd166;
+    --ascii-hot: #ff6b6b;
+    --ascii-bright: #ffffff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'Comic Neue', cursive, sans-serif;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+a {
+  color: var(--link);
+}
+
+.shell {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  min-width: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  letter-spacing: 0.03em;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 2px solid var(--border);
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.back-link:hover {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+.master-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.master-controls input[type="range"] {
+  width: 115px;
+  accent-color: var(--fg);
+}
+
+.exhibit-nav {
+  margin: 1rem 0 1.25rem;
+}
+
+.exhibit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.exhibit-btn {
+  display: inline-flex;
+  align-items: center;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.45rem 0.8rem;
+  min-height: 38px;
+  background-color: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--border);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.exhibit-btn:hover {
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.exhibit-btn[aria-current="page"],
+.exhibit-btn[aria-current="true"] {
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.exhibit-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.exhibit-header > div {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.exhibit-header h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.8vw, 1.6rem);
+  overflow-wrap: break-word;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  overflow-wrap: break-word;
+}
+
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex: 0 0 auto;
+}
+
+.badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border: 2px dashed var(--border);
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.play-btn {
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.65rem 1.5rem;
+  min-height: 44px;
+  min-width: 124px;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 2px solid var(--border);
+  cursor: pointer;
+}
+
+.play-btn:hover {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+.play-btn.playing {
+  background-color: var(--alert);
+  border-color: var(--alert);
+  color: var(--alert-fg);
+}
+
+/* Native brutalist ASCII stage — directly on page background, zero glow/scanlines */
+.crt-frame {
+  container-type: inline-size;
+  background-color: var(--bg);
+  border: 2px solid var(--border);
+  padding: 0.9rem 0.75rem;
+  overflow: hidden;
+}
+
+.ascii-stage {
+  margin: 0 auto;
+  width: fit-content;
+  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-size: clamp(0.42rem, 1.95cqi, 0.9rem);
+  line-height: 1.26;
+  white-space: pre;
+  user-select: none;
+  text-align: left;
+  color: var(--ascii-main);
+}
+
+/* Monochrome + link-blue + alert-red ASCII ink palette matching myles.dev */
+.c-dim { color: var(--ascii-dim); }
+.c-green { color: var(--ascii-main); }
+.c-cyan { color: var(--ascii-accent); }
+.c-amber { color: var(--ascii-warm); font-weight: 700; }
+.c-red { color: var(--ascii-hot); font-weight: 700; }
+.c-white { color: var(--ascii-bright); font-weight: 700; }
+
+.panel {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  background-color: var(--bg);
+  border: 2px solid var(--border);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.panel-heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.controls-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.35rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  flex: 1 1 210px;
+}
+
+.control-item label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.control-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--fg);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.ctrl-btn {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  min-height: 40px;
+  background-color: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--border);
+  cursor: pointer;
+}
+
+.ctrl-btn:hover {
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.ctrl-btn.active {
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.vote-note {
+  font-size: 0.95rem;
+  color: var(--muted);
+  flex: 1 1 100%;
+}
+
+.science-copy {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--fg);
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Prev / All / Next Exhibit Pager */
+.pager {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.95rem;
+  min-height: 42px;
+  background-color: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--border);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.pager-link:hover {
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+/* Hub Directory Index Page (/illusions/) */
+.hub {
+  margin-top: 1.25rem;
+}
+
+.hub-hero {
+  container-type: inline-size;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.hub-banner {
+  margin: 0 auto;
+  padding: 0.9rem 0.75rem;
+  background-color: var(--bg);
+  border: 2px solid var(--border);
+  color: var(--fg);
+  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-size: clamp(0.42rem, 1.98cqi, 0.88rem);
+  line-height: 1.32;
+  white-space: pre;
+  text-align: left;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.hub-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1rem;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  height: 100%;
+  padding: 1.1rem 1.15rem;
+  background-color: var(--bg);
+  border: 2px solid var(--border);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.hub-card:hover {
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.hub-card:hover .hub-num,
+.hub-card:hover p,
+.hub-card:hover .hub-cta {
+  color: var(--btn-fg);
+}
+
+.hub-card:hover .hub-glyph {
+  border-color: var(--btn-fg);
+  color: var(--btn-fg);
+}
+
+.hub-num {
+  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.hub-card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.hub-glyph {
+  margin: 0.15rem 0;
+  padding: 0.5rem 0.65rem;
+  border: 1px dashed var(--border);
+  color: var(--fg);
+  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-size: 0.8rem;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-card p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--muted);
+  flex: 1 1 auto;
+}
+
+.hub-cta {
+  margin-top: 0.35rem;
+  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--link);
+}
+
+.foot {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+kbd {
+  padding: 0.08rem 0.35rem;
+  border: 1px solid var(--border);
+  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-size: 0.82em;
+}
+
+:where(a, button, input):focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}

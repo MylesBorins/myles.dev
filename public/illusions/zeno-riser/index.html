@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Accidental Riser (myles.dev) | Audio Illusions | myles.dev</title>
+  <meta name="description" content="Ten hard-clipped square waves climbing linearly against logarithmic pitch so each octave takes 2x more scrolling.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://myles.dev/illusions/zeno-riser/">
+  <meta property="og:title" content="The Accidental Riser (myles.dev) | Audio Illusions | myles.dev">
+  <meta property="og:description" content="Ten hard-clipped square waves climbing linearly against logarithmic pitch so each octave takes 2x more scrolling.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Accidental Riser (myles.dev) | Audio Illusions | myles.dev">
+  <meta name="twitter:description" content="Ten hard-clipped square waves climbing linearly against logarithmic pitch so each octave takes 2x more scrolling.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../index.css">
+  <link rel="modulepreload" href="../index.mjs">
+</head>
+<body data-exhibit="zeno">
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <a id="back-to-hub" class="back-link" href="../" data-route="">← All Illusions</a>
+        <a id="back-to-root" class="back-link" href="../../" hidden>← myles.dev</a>
+        <h1>AUDIO ILLUSIONS WORKBENCH</h1>
+      </div>
+      <div id="master-controls" class="master-controls">
+        <label for="master-volume">VOL <span id="volume-readout">70%</span></label>
+        <input id="master-volume" type="range" min="0" max="100" value="70">
+      </div>
+    </header>
+
+    <main>
+      <div id="hub-view" class="hub" hidden>
+        <section class="hub-hero">
+          <pre class="hub-banner" aria-hidden="true">┌──────────────────────────────────────────────────────────────────────┐
+│  &lt;--- MYLES.DEV // AUDIO ILLUSIONS WORKBENCH ---&gt;                    │
+│  6 PURE WEB AUDIO ILLUSIONS + LIVE ASCII ART VISUALIZERS             │
+│  ZERO AUDIO FILES · PICK AN EXHIBIT TO BREAK YOUR AUDITORY CORTEX    │
+└──────────────────────────────────────────────────────────────────────┘</pre>
+        </section>
+
+        <nav aria-label="Audio illusion exhibits">
+          <ul class="hub-grid">
+          <li>
+            <a class="hub-card" href="../zeno-riser/" data-route="zeno-riser">
+              <span class="hub-num">01 // ZENO RISER</span>
+              <h2>The Accidental Riser (myles.dev)</h2>
+              <pre class="hub-glyph" aria-hidden="true">═███▀▀███══███▀▀███═  +0.01 Hz/px</pre>
+              <p>Ten hard-clipped square waves climbing linearly against logarithmic pitch so each octave takes 2x more scrolling.</p>
+              <span class="hub-cta">OPEN LAB -&gt;</span>
+            </a>
+          </li>
+          <li>
+            <a class="hub-card" href="../shepard-risset/" data-route="shepard-risset">
+              <span class="hub-num">02 // SHEPARD-RISSET</span>
+              <h2>Shepard-Risset Glissando &amp; Scale</h2>
+              <pre class="hub-glyph" aria-hidden="true">_..▄▆█▆▄.._  9 octaves @ 311Hz</pre>
+              <p>Sample-accurate AudioWorklet sine stack gliding endlessly under a fixed Gaussian bell curve with zero wrap clicks.</p>
+              <span class="hub-cta">OPEN LAB -&gt;</span>
+            </a>
+          </li>
+          <li>
+            <a class="hub-card" href="../rhythm-to-pitch/" data-route="rhythm-to-pitch">
+              <span class="hub-num">03 // POLYRHYTHM -&gt; CHORD</span>
+              <h2>Rhythm -&gt; Pitch Continuum (Polyrhythm becomes a Chord)</h2>
+              <pre class="hub-glyph" aria-hidden="true">│   │   │ -&gt; ││││││ -&gt; ▀▄█▀▄█ 3:2</pre>
+              <p>Speed up a 3:2 (or 5:4) polyrhythm until the clicks cross 20 Hz and literally transform into a musical chord before your ears.</p>
+              <span class="hub-cta">OPEN LAB -&gt;</span>
+            </a>
+          </li>
+          <li>
+            <a class="hub-card" href="../risset-rhythm/" data-route="risset-rhythm">
+              <span class="hub-num">04 // ACCELERANDO</span>
+              <h2>Risset Rhythm (Endless Accelerando)</h2>
+              <pre class="hub-glyph" aria-hidden="true">(( ( + ) ))  1x 2x 4x 8x 16x &gt;&gt;&gt;</pre>
+              <p>Five sample-locked rhythmic octaves under a tight Gaussian bell that feel like a runaway train accelerating forever.</p>
+              <span class="hub-cta">OPEN LAB -&gt;</span>
+            </a>
+          </li>
+          <li>
+            <a class="hub-card" href="../tritone-paradox/" data-route="tritone-paradox">
+              <span class="hub-num">05 // DIANA DEUTSCH</span>
+              <h2>The Tritone Paradox (Diana Deutsch)</h2>
+              <pre class="hub-glyph" aria-hidden="true">[ A ]  ======&gt;  [ D# ]  UP or DOWN?</pre>
+              <p>Two Shepard tones a half-octave apart — half of listeners swear it goes up, half swear it goes down. Map all 12 keys.</p>
+              <span class="hub-cta">OPEN LAB -&gt;</span>
+            </a>
+          </li>
+          <li>
+            <a class="hub-card" href="../auditory-streaming/" data-route="auditory-streaming">
+              <span class="hub-num">06 // FISSION</span>
+              <h2>Auditory Streaming / Fission (Galloping Illusion)</h2>
+              <pre class="hub-glyph" aria-hidden="true">█ / █ \ █  --&gt;  █─█─█  /  █───█</pre>
+              <p>One galloping A-B-A melody suddenly fractures in your brain into two separate simultaneous rhythms as speed or pitch gap rises.</p>
+              <span class="hub-cta">OPEN LAB -&gt;</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div id="workbench-view" class="workbench">
+        <nav class="exhibit-nav" aria-label="Audio illusions">
+          <ul id="exhibit-list" class="exhibit-list"></ul>
+        </nav>
+
+        <section class="exhibit-header">
+          <div>
+            <h2 id="exhibit-title">The Accidental Riser (myles.dev)</h2>
+            <p id="exhibit-tagline" class="tagline">10 hard-clipped square waves climbing linearly against logarithmic pitch.</p>
+          </div>
+          <div class="transport">
+            <span id="headphone-badge" class="badge" hidden>Headphones recommended</span>
+            <button id="play-btn" class="play-btn" type="button">▶ PLAY</button>
+          </div>
+        </section>
+
+        <div id="crt-frame" class="crt-frame">
+          <pre id="ascii-stage" class="ascii-stage" aria-hidden="true"></pre>
+          <p id="sr-status" class="visually-hidden" aria-live="polite"></p>
+        </div>
+
+        <section class="panel" aria-label="Synth controls">
+          <h3 class="panel-heading">CONTROLS</h3>
+          <div id="controls-mount" class="controls-grid"></div>
+        </section>
+
+        <section class="panel" aria-label="Psychoacoustic explanation">
+          <h3 class="panel-heading">HOW YOUR BRAIN GETS TRICKED</h3>
+          <p id="exhibit-science" class="science-copy">Ten square waves spaced 0.1111 Hz apart climb at a flat +0.01 Hz per pixel. Because human pitch is logarithmic, every octave takes twice as much scrolling as the last (4k, 8k, 16k, 32k px) — so it feels endlessly rising while hard-clipping and 1 Hz phase beating morph the crunch.</p>
+        </section>
+
+        <nav id="pager" class="pager" aria-label="Exhibit pagination"></nav>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>100% Web Audio API · Zero audio files · Keys: <kbd>Space</kbd> Play/Stop, <kbd>1</kbd>–<kbd>6</kbd> Switch exhibit</span>
+      <a href="https://github.com/mylesborins/myles.dev">Source on GitHub</a>
+    </footer>
+  </div>
+  <script src="../index.mjs" type="module"></script>
+</body>
+</html>

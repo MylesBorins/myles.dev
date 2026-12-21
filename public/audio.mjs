@@ -15,29 +15,69 @@ limitations under the License.
 */
 const oscillators = [];
 const step = 0.01;
+const GAIN_LEVEL = 0.6;
 
-function makeOscillators(context, gain) {
-  for (var i = 0; i < 10; i++) {
-    var osc = context.createOscillator();
+let context = null;
+let gain = null;
+let muted = false;
+
+function makeOscillators(ctx, dest) {
+  for (let i = 0; i < 10; i++) {
+    const osc = ctx.createOscillator();
     osc.type = 'square';
     osc.frequency.value = 40 + i * 0.1111; // value in hertz
-    osc.connect(gain);
+    osc.connect(dest);
     osc.start();
     oscillators.push(osc);
   }
 }
 
-function stepOscillators(steps=1) {
-  oscillators.forEach((osc) => {
-    osc.frequency.value = osc.frequency.value + (step * steps);
+function stepOscillators(steps = 1) {
+  if (!context || !oscillators.length) return;
+  if (!muted && context.state !== 'running') {
+    context.resume().catch(() => {});
+  }
+  oscillators.forEach((osc, i) => {
+    const next = osc.frequency.value + (step * steps);
+    osc.frequency.value = Math.max(10 + i * 0.1111, next);
   });
 }
 
+function setMuted(shouldMute) {
+  if (!context || !gain) return false;
+  muted = Boolean(shouldMute);
+  if (muted) {
+    gain.gain.value = 0;
+    if (context.state === 'running') {
+      context.suspend();
+    }
+  } else {
+    gain.gain.value = GAIN_LEVEL;
+    if (context.state !== 'running') {
+      context.resume();
+    }
+  }
+  return muted;
+}
+
+function toggleMute() {
+  return setMuted(!muted);
+}
 
 function init() {
-  var context = new (window.AudioContext || window.webkitAudioContext)();
-  var gain = context.createGain();
-  gain.gain.value = 0.6;
+  if (context) {
+    if (!muted && context.state !== 'running') {
+      context.resume().catch(() => {});
+    }
+    return context;
+  }
+
+  context = new AudioContext();
+  if (context.state !== 'running') {
+    context.resume().catch(() => {});
+  }
+  gain = context.createGain();
+  gain.gain.value = GAIN_LEVEL;
   gain.connect(context.destination);
   makeOscillators(context, gain);
   return context;
@@ -45,5 +85,7 @@ function init() {
 
 export {
   init,
-  stepOscillators
+  stepOscillators,
+  toggleMute,
+  setMuted
 };

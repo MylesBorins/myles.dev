@@ -3,7 +3,7 @@
 <head>
   <!-- Gotta Start Somewhere -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Primary Meta Tags -->
   <title>myles.dev</title>
@@ -18,114 +18,123 @@
   <meta property="og:image" content="https://myles.dev/images/social.jpg">
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://myles.dev/">
-  <meta property="twitter:title" content="Thanks for coming to my website!">
-  <meta property="twitter:description" content="Warning, clicking the button will result in loud noises">
-  <meta property="twitter:image" content="https://myles.dev/images/social.jpg">
-  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://myles.dev/">
+  <meta name="twitter:title" content="Thanks for coming to my website!">
+  <meta name="twitter:description" content="Warning, clicking the button will result in loud noises">
+  <meta name="twitter:image" content="https://myles.dev/images/social.jpg">
+
   <!-- Load Assets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="index.css">
   <link rel="modulepreload" href="./index.mjs">
-  
+
   <!-- Ain't got no time for a favicon -->
   <link rel="icon" href="data:,">
   <meta name="color-scheme" content="light dark">
 </head>
 <body>
-  <div id="overlay">
-    <button id="start">
-      <marquee direction="right" behavior="alternate" scrollamount="10">🔈 ⚠️ Click Me For Loud Noises ⚠️ 🔈</marquee>
+  <main id="overlay">
+    <h1 class="visually-hidden">Welcome to myles.dev</h1>
+    <button id="start" type="button">
+      <span class="marquee-row">
+        <span class="marquee-track">🔈 ⚠️ Click Me For Loud Noises ⚠️ 🔈</span>
+      </span>
     </button>
-    <div id="spinner">
-      <div class="block">
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=85>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=90>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=95>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=100>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=105>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=110>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=115>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=120>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=125>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=130>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=135>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=140>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=145>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=150>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=155>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=160>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=165>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=170>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=165>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=160>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=155>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=150>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=145>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=140>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=135>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=130>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=125>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=120>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=115>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=110>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=105>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=95>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=90>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee direction="right" behavior="alternate" scrollamount="10" scrolldelay=85>Welcome to <a href="/">myles.dev</a></marquee>
+    <div id="spinner" aria-hidden="true">
+      <div class="block block-reverse">
+        <div class="marquee-row"><span class="marquee-track" style="--d:85">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:90">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:95">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:100">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:105">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:110">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:115">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:120">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:125">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:130">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:135">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:140">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:145">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:150">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:155">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:160">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:165">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:170">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:165">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:160">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:155">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:150">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:145">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:140">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:135">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:130">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:125">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:120">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:115">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:110">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:105">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:100">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:95">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:90">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:85">Welcome to <span class="link-text">myles.dev</span></span></div>
       </div>
       <div class="block">
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=85>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=90>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=95>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=100>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=105>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=110>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=115>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=120>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=125>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=130>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=135>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=140>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=145>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=150>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=155>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=160>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=165>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=170>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=165>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=160>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=155>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=150>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=145>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=140>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=135>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=130>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=125>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=120>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=115>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=110>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=105>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=95>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=90>Welcome to <a href="/">myles.dev</a></marquee>
-        <marquee behavior="alternate" scrollamount="10" scrolldelay=85>Welcome to <a href="/">myles.dev</a></marquee>
+        <div class="marquee-row"><span class="marquee-track" style="--d:85">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:90">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:95">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:100">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:105">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:110">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:115">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:120">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:125">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:130">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:135">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:140">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:145">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:150">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:155">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:160">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:165">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:170">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:165">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:160">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:155">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:150">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:145">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:140">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:135">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:130">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:125">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:120">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:115">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:110">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:105">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:100">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:95">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:90">Welcome to <span class="link-text">myles.dev</span></span></div>
+        <div class="marquee-row"><span class="marquee-track" style="--d:85">Welcome to <span class="link-text">myles.dev</span></span></div>
       </div>
     </div>
-    <div id="content">
+    <div id="content" hidden></div>
+  </main>
+  <footer>
+    <button id="audio-toggle" type="button" hidden>🔊 Mute</button>
+    <div id="github-link">
+      <a href="https://github.com/mylesborins/myles.dev" aria-label="View source on GitHub">
+        <img src="./images/github.png" alt="" width="64" height="64">
+      </a>
     </div>
-  </div>
-  <div id="github-link">
-    <a href="https://github.com/mylesborins/myles.dev" aria-label="View source on GitHub">
-      <img src="./images/github.png" alt="The GitHub logo">
-    </a>
-  </div>
+  </footer>
   <script src="./index.mjs" type="module"></script>
   <script
     id="counterscale-script"
     data-site-id="myles.dev"
     src="https://counterscale.smyle.workers.dev/tracker.js"
     defer
-></script>
+  ></script>
 </body>
 </html>
