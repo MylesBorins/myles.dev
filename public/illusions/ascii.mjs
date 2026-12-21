@@ -301,9 +301,9 @@ function renderShepard(state) {
 
   const plotX = 5;
   const plotY = 2;
-  const plotW = W - plotX - 1;
-  const plotH = 11;
-  const bottomRow = plotY + plotH - 1;
+  const plotW = W - plotX - 1; // 72 cols
+  const plotH = 10;            // 10 rows for plot area (rows 2..11)
+  const bottomRow = plotY + plotH; // row 12 = clean baseline
 
   putText(grid, 0, plotY, ' 0dB', 'dim');
   putText(grid, 0, plotY + 5, '-20 ', 'dim');
@@ -313,34 +313,41 @@ function renderShepard(state) {
     setCell(grid, x, bottomRow, '─', 'dim');
   }
 
-  // Smooth half-block Gaussian bell curve
+  // Smooth, connected half-block Gaussian bell curve strictly above bottomRow
   const hb = createHalfBlock(plotW, plotH);
+  let prevPy = null;
   for (let x = 0; x < plotW; x++) {
     const u = (x / (plotW - 1)) * NUM_OCTAVES;
     const env = shepardEnvelope(u);
-    const py = (hb.ph - 2) - env * (hb.ph - 3);
-    hbPlot(hb, x, py, 'dim');
+    const py = (hb.ph - 1) - env * (hb.ph - 1);
+    if (prevPy !== null) hbLine(hb, x - 1, prevPy, x, py, 'dim');
+    else hbPlot(hb, x, py, 'dim');
+    prevPy = py;
   }
   blitHalfBlock(grid, hb, plotX, plotY);
 
-  // 9 live octave partial towers gliding under the bell curve
+  // 9 bold 2-column octave partial towers gliding smoothly flush under the bell curve
   for (const p of state.partials) {
-    const x = plotX + Math.round((p.octave / NUM_OCTAVES) * (plotW - 1));
-    const totalEighths = Math.round(p.amp * (plotH - 1) * 8);
+    const cx = plotX + Math.round((p.octave / NUM_OCTAVES) * (plotW - 2));
+    const totalEighths = Math.round(p.amp * plotH * 8);
+    if (totalEighths <= 0) continue;
     const fullRows = Math.floor(totalEighths / 8);
     const rem = totalEighths % 8;
 
-    for (let r = 0; r < fullRows; r++) {
-      const y = bottomRow - 1 - r;
-      const col = r >= 7 ? 'amber' : (r >= 4 ? 'cyan' : 'green');
-      setCell(grid, x, y, '█', col);
-    }
-    const capY = bottomRow - 1 - fullRows;
-    if (rem > 0 && capY >= plotY) {
-      setCell(grid, x, capY, BLOCKS[rem], p.amp > 0.7 ? 'white' : 'cyan');
-    }
-    if (p.amp > 0.12 && capY >= plotY) {
-      setCell(grid, x, Math.max(plotY, capY - (rem > 0 ? 1 : 0)), '*', p.amp > 0.7 ? 'white' : 'amber');
+    for (let dx = 0; dx < 2; dx++) {
+      const x = cx + dx;
+      if (x < plotX || x >= plotX + plotW) continue;
+      for (let r = 0; r < fullRows; r++) {
+        const y = bottomRow - 1 - r;
+        if (y < plotY) continue;
+        const col = r >= 7 ? 'amber' : (r >= 4 ? 'cyan' : 'green');
+        setCell(grid, x, y, '█', col);
+      }
+      const capY = bottomRow - 1 - fullRows;
+      if (rem > 0 && capY >= plotY) {
+        const capCol = fullRows >= 7 ? 'amber' : (fullRows >= 4 ? 'cyan' : 'green');
+        setCell(grid, x, capY, BLOCKS[rem], capCol);
+      }
     }
   }
 
