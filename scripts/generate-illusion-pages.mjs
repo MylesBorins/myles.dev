@@ -126,7 +126,7 @@ ${renderHubCards()}
     </main>
 
     <footer class="foot">
-      <span>100% Web Audio API · Zero audio files · Keys: <kbd>Space</kbd> Play/Stop, <kbd>1</kbd>–<kbd>6</kbd> Switch exhibit</span>
+      <span>Synthesized live with Web Audio · Keys: <kbd>Space</kbd> Play/Stop, <kbd>1</kbd>–<kbd>6</kbd> Switch exhibit</span>
       <a href="https://github.com/mylesborins/myles.dev">Source on GitHub</a>
     </footer>
   </div>
