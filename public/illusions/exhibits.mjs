@@ -17,9 +17,9 @@ export const EXHIBITS = [
   {
     id: 'zeno',
     slug: 'zeno-riser',
-    num: '01 // ZENO RISER',
-    short: '1. Zeno Riser',
-    title: 'The Accidental Riser (myles.dev)',
+    num: '01 // ZENO\'S PARADOX',
+    short: '1. Zeno\'s Paradox',
+    title: 'Zeno\'s Pitch Paradox (myles.dev)',
     tagline: '10 hard-clipped square waves climbing linearly against logarithmic pitch.',
     hint: 'SCROLL OVER THE STAGE OR TOGGLE HARD-CLIP TO HEAR THE SECRET CRUNCH',
     glyph: '═███▀▀███══███▀▀███═  +0.01 Hz/px',
@@ -27,7 +27,7 @@ export const EXHIBITS = [
     headphones: false,
     defaults: { pixels: 0, autoClimb: true, hardClip: true },
     science:
-      'Ten square waves spaced 0.1111 Hz apart climb at a flat +0.01 Hz per pixel. Because human pitch is logarithmic, every octave takes twice as much scrolling as the last (4k, 8k, 16k, 32k px) — so it feels endlessly rising while hard-clipping and 1 Hz phase beating morph the crunch.'
+      'Like Zeno\'s dichotomy paradox in pitch space, ten square waves spaced 0.1111 Hz apart climb at a flat +0.01 Hz per pixel. Because human pitch is logarithmic, every octave takes twice as much scrolling as the last (4k, 8k, 16k, 32k px) — so it feels endlessly rising while hard-clipping and 1 Hz phase beating morph the crunch.'
   },
   {
     id: 'shepard',

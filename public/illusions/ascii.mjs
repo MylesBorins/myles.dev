@@ -156,7 +156,7 @@ function findTriggerIndex(timeData) {
 function renderZeno(state, timeData) {
   const grid = makeGrid(W, H);
   const clipTag = state.hardClip ? 'HARD CLIP [6.0x]' : 'CLEAN MIX [0.85x]';
-  drawFrameHeader(grid, 'ZENO RISER // PHOSPHOR OSCILLOSCOPE', clipTag);
+  drawFrameHeader(grid, 'ZENO\'S PITCH PARADOX // OSCILLOSCOPE', clipTag);
 
   const scopeX = 5;
   const scopeY = 2;

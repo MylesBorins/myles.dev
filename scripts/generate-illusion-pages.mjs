@@ -76,14 +76,6 @@ function renderPage(exhibit = null) {
 
     <main>
       <div id="hub-view" class="hub"${isSubpage ? ' hidden' : ''}>
-        <section class="hub-hero">
-          <pre class="hub-banner" aria-hidden="true">┌──────────────────────────────────────────────────────────────────────┐
-│  &lt;--- MYLES.DEV // AUDIO ILLUSIONS WORKBENCH ---&gt;                    │
-│  6 PURE WEB AUDIO ILLUSIONS + LIVE ASCII ART VISUALIZERS             │
-│  ZERO AUDIO FILES · PICK AN EXHIBIT TO BREAK YOUR AUDITORY CORTEX    │
-└──────────────────────────────────────────────────────────────────────┘</pre>
-        </section>
-
         <nav aria-label="Audio illusion exhibits">
           <ul class="hub-grid">
 ${renderHubCards()}

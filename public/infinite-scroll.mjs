@@ -16,7 +16,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const CRAWL_LINES = [
   { text: 'a long scroll ago, in a browser tab far away...' },
-  { text: 'EPISODE ∞ — THE ACCIDENTAL RISER', bold: true },
+  { text: 'EPISODE ∞ — ZENO\'S PITCH PARADOX', bold: true },
   { text: 'if you scrolled this far, your ears are being tricked.' },
   { text: 'what you hear is not quite a shepard tone.' },
   { text: 'ten square waves, spaced 0.1111 hz apart,' },

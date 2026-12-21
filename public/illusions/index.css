@@ -399,28 +399,6 @@ a {
   margin-top: 1.25rem;
 }
 
-.hub-hero {
-  container-type: inline-size;
-  margin-bottom: 1.5rem;
-  text-align: center;
-}
-
-.hub-banner {
-  margin: 0 auto;
-  padding: 0.9rem 0.75rem;
-  background-color: var(--bg);
-  border: 2px solid var(--border);
-  color: var(--fg);
-  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
-  font-size: clamp(0.42rem, 1.98cqi, 0.88rem);
-  line-height: 1.32;
-  white-space: pre;
-  text-align: left;
-  width: fit-content;
-  max-width: 100%;
-  overflow: hidden;
-}
-
 .hub-grid {
   list-style: none;
   padding: 0;
