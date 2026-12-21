@@ -19,7 +19,7 @@ export const EXHIBITS = [
     slug: 'zeno-riser',
     num: '01 // ZENO\'S PARADOX',
     short: '1. Zeno\'s Paradox',
-    title: 'Zeno\'s Pitch Paradox (myles.dev)',
+    title: 'Zeno\'s Pitch Paradox',
     tagline: '10 hard-clipped square waves climbing linearly against logarithmic pitch.',
     hint: 'SCROLL OVER THE STAGE OR TOGGLE HARD-CLIP TO HEAR THE SECRET CRUNCH',
     glyph: '═███▀▀███══███▀▀███═  +0.01 Hz/px',
