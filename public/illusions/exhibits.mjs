@@ -27,10 +27,14 @@ export const EXHIBITS = [
     defaults: { pixels: 0, autoClimb: true, hardClip: true },
     science:
       'Like Zeno\'s dichotomy paradox in pitch space, ten square waves spaced 0.1111 Hz apart climb at a flat +0.01 Hz per pixel. Because human pitch is logarithmic, every octave takes twice as much scrolling as the last (4k, 8k, 16k, 32k px) — so it feels endlessly rising while hard-clipping and 1 Hz phase beating morph the crunch.',
-    creator: 'Zeno of Elea (~450 BCE) · Myles Borins (2019, myles.dev)',
+    creator: 'Ernst Weber (1834) & Gustav Fechner (1860, logarithmic perception) · Zeno of Elea (~450 BCE, metaphor) · myles.dev (2019)',
     history:
-      'Zeno of Elea\'s dichotomy paradox (~450 BCE) argues that to reach a destination you must first cover half the distance, then half of what remains, forever. In 2019, while trying to code a Shepard tone for myles.dev, Myles Borins wired ten slightly detuned Web Audio square waves linearly to scroll depth (+0.01 Hz/px). Because human pitch perception is logarithmic (Weber-Fechner scaling), every octave takes twice as much scrolling as the last — accidentally building an audible Zeno\'s paradox.',
+      'There is no formal psychoacoustic effect named "Zeno\'s Pitch Paradox" — it\'s just a playful name for what happens when linear frequency meets the Weber-Fechner law (Ernst Weber, 1834; Gustav Fechner, 1860), which established that human pitch perception is logarithmic. In 2019, while trying to code a Shepard tone for myles.dev, Myles Borins wired ten slightly detuned Web Audio square waves linearly to scroll depth (+0.01 Hz/px). Because each octave requires doubling frequency, every octave takes twice as much scrolling as the last — echoing Zeno\'s dichotomy paradox (~450 BCE) in pitch space.',
     references: [
+      {
+        label: 'Weber–Fechner law — Logarithmic sensory scaling (Wikipedia)',
+        url: 'https://en.wikipedia.org/wiki/Weber%E2%80%93Fechner_law'
+      },
       {
         label: 'Huggett, N. — "Zeno\'s Paradoxes", Stanford Encyclopedia of Philosophy',
         url: 'https://plato.stanford.edu/entries/paradox-zeno/'

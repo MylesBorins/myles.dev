@@ -151,17 +151,25 @@ function findTriggerIndex(timeData) {
 }
 
 /* --------------------------------------------------------------------------
- * 1. Zeno Riser — Half-Block Phosphor Oscilloscope + Clip Rails
+ * 1. Zeno's Pitch Paradox — Dual-Pane Scope + Live FFT Spectrum + 4/8/16/32 Zeno Scale
  * -------------------------------------------------------------------------- */
-function renderZeno(state, timeData) {
+function renderZeno(state, timeData, freqData, sampleRate = 48000) {
   const grid = makeGrid(W, H);
   const clipTag = state.hardClip ? 'HARD CLIP [6.0x]' : 'CLEAN MIX [0.85x]';
-  drawFrameHeader(grid, 'ZENO\'S PITCH PARADOX // OSCILLOSCOPE', clipTag);
+  drawFrameHeader(grid, 'ZENO\'S PITCH PARADOX // SCOPE + SPECTRUM', clipTag);
 
+  const divX = 43;
+  putText(grid, 0, 2, 'OSCILLOSCOPE (+/-1.0 RAILS)', 'dim');
+  setCell(grid, divX, 2, '│', 'dim');
+  putText(grid, divX + 2, 2, 'LIVE HARMONIC SPECTRUM (FFT)', 'dim');
+
+  for (let y = 3; y <= 12; y++) setCell(grid, divX, y, '│', 'dim');
+
+  // --- LEFT PANE: Half-Block Oscilloscope (cols 5..41, rows 3..12) ---
   const scopeX = 5;
-  const scopeY = 2;
-  const scopeW = W - scopeX - 1;
-  const scopeH = 11;
+  const scopeY = 3;
+  const scopeW = divX - scopeX - 1; // 37 cols
+  const scopeH = 10;                // 20 subpixels tall
   const midRow = scopeY + Math.floor(scopeH / 2);
 
   putText(grid, 0, scopeY, '+1.0', state.hardClip ? 'red' : 'dim');
@@ -177,18 +185,18 @@ function renderZeno(state, timeData) {
   if (timeData) {
     const hb = createHalfBlock(scopeW, scopeH);
     const start = findTriggerIndex(timeData);
-    const span = Math.min(480, timeData.length - start);
+    const span = Math.min(440, timeData.length - start);
     const midPy = (hb.ph - 1) / 2;
 
     let prevPy = null;
     for (let x = 0; x < scopeW; x++) {
       const idx = start + Math.floor((x / scopeW) * span);
       const sample = (timeData[idx] - 128) / 128;
-      const scaled = Math.max(-1, Math.min(1, sample * 2.1));
+      const scaled = Math.max(-1, Math.min(1, sample * 2.15));
       const py = midPy - scaled * (midPy - 0.5);
-      const col = state.hardClip && Math.abs(scaled) > 0.85
+      const col = state.hardClip && Math.abs(scaled) > 0.82
         ? 'red'
-        : (Math.abs(scaled) > 0.45 ? 'cyan' : 'green');
+        : (Math.abs(scaled) > 0.42 ? 'cyan' : 'green');
 
       if (prevPy !== null) {
         hbLine(hb, x - 1, prevPy, x, py, col);
@@ -200,21 +208,77 @@ function renderZeno(state, timeData) {
     blitHalfBlock(grid, hb, scopeX, scopeY);
   }
 
-  for (let x = 0; x < W; x++) setCell(grid, x, 14, '─', 'dim');
+  // --- RIGHT PANE: Real-Time Log-Frequency FFT Spectrum (cols 45..76, rows 3..11) ---
+  const specX = divX + 2;
+  const specY = 3;
+  const specW = W - specX - 1; // 32 bars
+  const specH = 9;             // 72 vertical sub-steps!
+  const specBottom = specY + specH - 1;
 
-  const octFrac = state.octaves - Math.floor(state.octaves);
+  if (freqData && freqData.length) {
+    const nyquist = sampleRate / 2;
+    const minLog = Math.log2(35);
+    const maxLog = Math.log2(Math.min(8000, nyquist));
+
+    for (let b = 0; b < specW; b++) {
+      const f0 = 2 ** (minLog + (b / specW) * (maxLog - minLog));
+      const f1 = 2 ** (minLog + ((b + 1) / specW) * (maxLog - minLog));
+      const i0 = Math.max(0, Math.floor((f0 / nyquist) * freqData.length));
+      const i1 = Math.min(freqData.length - 1, Math.max(i0, Math.ceil((f1 / nyquist) * freqData.length)));
+      let peak = 0;
+      for (let k = i0; k <= i1; k++) {
+        if (freqData[k] > peak) peak = freqData[k];
+      }
+      const norm = peak / 255;
+      const totalEighths = Math.round(norm * specH * 8);
+      const fullRows = Math.floor(totalEighths / 8);
+      const rem = totalEighths % 8;
+
+      for (let r = 0; r < fullRows; r++) {
+        const y = specBottom - r;
+        const col = r >= 7 ? 'red' : (r >= 5 ? 'amber' : (r >= 2 ? 'cyan' : 'green'));
+        setCell(grid, specX + b, y, '█', col);
+      }
+      const capY = specBottom - fullRows;
+      if (rem > 0 && capY >= specY) {
+        const col = fullRows >= 7 ? 'red' : (fullRows >= 5 ? 'amber' : 'cyan');
+        setCell(grid, specX + b, capY, BLOCKS[rem], col);
+      }
+    }
+  }
+  putText(grid, specX, 12, '35Hz    200Hz     1.2kHz    8kHz', 'dim');
+
+  for (let x = 0; x < W; x++) setCell(grid, x, 13, x === divX ? '┴' : '─', 'dim');
+
+  // --- BOTTOM: Exact 4 + 8 + 16 + 32 = 60-char Zeno Octave Doubling Ruler ---
+  const barX = 15;
+  const barW = 60;
+  putText(grid, 0, 14, 'ZENO OCTAVES:', 'dim');
+  putText(grid, barX, 14, '40  80Hz    160Hz           320Hz                          640', 'dim');
+
+  const fillCols = Math.max(0, Math.min(barW, Math.round((state.pixels / 60000) * barW)));
+  const ticks = new Set([4, 12, 28]); // 4k, 12k, 28k px -> widths 4, 8, 16, 32 (2x each!)
+  putText(grid, 0, 15, 'SCROLL DEPTH: [', 'dim');
+  for (let i = 0; i < barW; i++) {
+    const isTick = ticks.has(i);
+    if (isTick) {
+      setCell(grid, barX + i, 15, '│', i < fillCols ? 'white' : 'dim');
+    } else if (i < fillCols) {
+      setCell(grid, barX + i, 15, '█', i >= 28 ? 'red' : (i >= 12 ? 'amber' : 'cyan'));
+    } else {
+      setCell(grid, barX + i, 15, '░', 'dim');
+    }
+  }
+  setCell(grid, barX + barW, 15, ']', 'dim');
+  setCell(grid, barX + Math.min(barW - 1, fillCols), 16, '^', 'white');
+  putText(grid, 0, 16, 'WIDTHS 2x ->', 'dim');
+
   const nextOctFreq = 40 * (2 ** (Math.floor(state.octaves) + 1));
   const nextOctPx = Math.max(0, Math.round((nextOctFreq - 40) * 100 - state.pixels));
 
-  putText(grid, 0, 15, `BASE FREQ: ${state.baseFreq.toFixed(2).padStart(7)} Hz  (+${state.octaves.toFixed(2)} oct)`, 'white');
-  putText(grid, 44, 15, `SCROLL: ${Math.round(state.pixels).toLocaleString().padStart(7)} px`, 'cyan');
-
-  putText(grid, 0, 16, `OCTAVE ${Math.floor(state.octaves) + 1} [`, 'dim');
-  putText(grid, 10, 16, drawBar(octFrac, 26), 'amber');
-  putText(grid, 36, 16, `] NEXT OCTAVE: ${nextOctPx.toLocaleString()} px`, 'dim');
-
+  putText(grid, 0, 17, `BASE: ${state.baseFreq.toFixed(2).padStart(6)} Hz (+${state.octaves.toFixed(2)} oct) | SCROLL: ${Math.round(state.pixels).toLocaleString().padStart(6)} px | NEXT OCT: ${nextOctPx.toLocaleString()} px`, 'white');
   putText(grid, 0, 18, `10 SQUARES @ +0.1111 Hz SPREAD | NYQUIST ETA: ${state.nyquistPixelsLeft.toLocaleString()} px`, 'green');
-  putText(grid, 0, 19, 'SCROLL WHEEL OVER CRT TO CLIMB -- TOGGLE HARD CLIP TO COMPARE', 'dim');
+  putText(grid, 0, 19, 'SCROLL OVER STAGE TO CLIMB -- TOGGLE HARD CLIP TO COMPARE HARMONICS', 'dim');
 
   return gridToHtml(grid);
 }
@@ -689,14 +753,21 @@ function renderAscii(state, analyser, extra = {}) {
   }
 
   let timeData = null;
+  let freqData = null;
+  let sampleRate = 48000;
   if (analyser) {
     timeData = new Uint8Array(analyser.fftSize);
     analyser.getByteTimeDomainData(timeData);
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(freqData);
+    if (analyser.context && analyser.context.sampleRate) {
+      sampleRate = analyser.context.sampleRate;
+    }
   }
 
   switch (state.id) {
   case 'zeno':
-    return renderZeno(state, timeData);
+    return renderZeno(state, timeData, freqData, sampleRate);
   case 'shepard':
     return renderShepard(state);
   case 'rhythm-to-pitch':
