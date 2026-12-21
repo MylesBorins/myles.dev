@@ -63,6 +63,11 @@
   white-space: nowrap !important;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   background-color: var(--bg);
@@ -249,9 +254,13 @@ a {
 
 .ascii-stage {
   margin: 0 auto;
-  width: fit-content;
+  width: 78ch;
+  max-width: 100%;
+  overflow: hidden;
   font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
-  font-size: clamp(0.32rem, 2.02cqi, 0.9rem);
+  font-size: clamp(0.3rem, 1.92cqi, 0.9rem);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0;
   line-height: 1.26;
   white-space: pre;
   user-select: none;

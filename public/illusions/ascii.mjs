@@ -492,11 +492,13 @@ function renderRissetRhythm(state) {
   const hb = createHalfBlock(radarW, radarH);
   const cx = radarW / 2;
   const cy = hb.ph / 2;
-  const radii = [3.5, 6.0, 8.5, 11.0, 13.0];
+  const pPhase = state.tempoPhase ?? 0;
+  const nLayers = state.layers.length || 5;
+  const ringRadius = (i) => 1.8 + ((i + pPhase) / nLayers) * 11.4;
 
   for (let i = 0; i < state.layers.length; i++) {
     const l = state.layers[i];
-    const ry = radii[i];
+    const ry = ringRadius(i);
     const rx = ry * 1.15;
     const steps = 64;
     const ringCol = !l.active ? 'dim' : (l.weight > 0.45 ? 'green' : 'dim');
@@ -507,13 +509,14 @@ function renderRissetRhythm(state) {
   }
   blitHalfBlock(grid, hb, radarX, radarY);
 
-  // Orbiting beat markers synced to exact audio phase
+  // Orbiting beat markers synced to exact audio phase (smoothly expanding with u!)
   const gcx = radarX + radarW / 2;
   const gcy = radarY + radarH / 2;
   for (let i = 0; i < state.layers.length; i++) {
     const l = state.layers[i];
-    const ry = radii[i] / 2;
-    const rx = radii[i] * 1.15;
+    const r = ringRadius(i);
+    const ry = r / 2;
+    const rx = r * 1.15;
     const a = l.beatPhase * Math.PI * 2 - Math.PI / 2;
     const ch = !l.active ? '.' : (l.flash > 0.35 ? '*' : (l.weight > 0.35 ? 'O' : 'o'));
     const col = !l.active

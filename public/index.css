@@ -1,3 +1,8 @@
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   font-family: 'Comic Neue', cursive, sans-serif;
   margin: 0;
@@ -143,10 +148,10 @@ body.confirming #start {
 
 @keyframes marquee-bounce {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(calc(100cqi - 100%));
+    transform: translate3d(max(0px, calc(100cqi - 100%)), 0, 0);
   }
 }
 
@@ -270,6 +275,19 @@ body.confirming #start {
 
   body.confirming {
     background-color: #2a2a2a;
+  }
+}
+
+@media only screen and (max-width: 640px) {
+  #start {
+    width: 94%;
+    padding: 0.9em 0.6em;
+    font-size: 0.92rem;
+  }
+
+  body.confirming #start {
+    width: 82%;
+    font-size: 1.1rem;
   }
 }
 
