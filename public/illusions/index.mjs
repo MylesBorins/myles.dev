@@ -560,6 +560,7 @@ function stopCurrent() {
 
 function renderNavAndPager() {
   exhibitListEl.replaceChildren();
+  let activeNavEl = null;
   for (const ex of EXHIBITS) {
     const li = document.createElement('li');
     const a = document.createElement('a');
@@ -569,36 +570,45 @@ function renderNavAndPager() {
     a.textContent = ex.short;
     if (selectedExhibit && ex.id === selectedExhibit.id) {
       a.setAttribute('aria-current', 'page');
+      activeNavEl = a;
     }
     li.appendChild(a);
     exhibitListEl.appendChild(li);
+  }
+  if (activeNavEl && exhibitListEl.scrollWidth > exhibitListEl.clientWidth) {
+    activeNavEl.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
 
   if (pagerEl && selectedExhibit) {
     pagerEl.replaceChildren();
     const idx = EXHIBITS.findIndex((ex) => ex.id === selectedExhibit.id);
-    const prev = EXHIBITS[(idx - 1 + EXHIBITS.length) % EXHIBITS.length];
-    const next = EXHIBITS[(idx + 1) % EXHIBITS.length];
+    const prev = idx > 0 ? EXHIBITS[idx - 1] : null;
+    const next = idx < EXHIBITS.length - 1 ? EXHIBITS[idx + 1] : null;
 
-    const prevLink = document.createElement('a');
-    prevLink.className = 'pager-link';
-    prevLink.href = `${BASE_PATH}${prev.slug}/`;
-    prevLink.dataset.route = prev.slug;
-    prevLink.textContent = `← Prev: ${prev.short}`;
+    if (prev) {
+      const prevLink = document.createElement('a');
+      prevLink.className = 'pager-link pager-prev';
+      prevLink.href = `${BASE_PATH}${prev.slug}/`;
+      prevLink.dataset.route = prev.slug;
+      prevLink.textContent = `← Prev: ${prev.short}`;
+      pagerEl.appendChild(prevLink);
+    }
 
     const hubLink = document.createElement('a');
-    hubLink.className = 'pager-link';
+    hubLink.className = 'pager-link pager-hub';
     hubLink.href = BASE_PATH;
     hubLink.dataset.route = '';
     hubLink.textContent = 'All Illusions';
+    pagerEl.appendChild(hubLink);
 
-    const nextLink = document.createElement('a');
-    nextLink.className = 'pager-link';
-    nextLink.href = `${BASE_PATH}${next.slug}/`;
-    nextLink.dataset.route = next.slug;
-    nextLink.textContent = `Next: ${next.short} →`;
-
-    pagerEl.append(prevLink, hubLink, nextLink);
+    if (next) {
+      const nextLink = document.createElement('a');
+      nextLink.className = 'pager-link pager-next';
+      nextLink.href = `${BASE_PATH}${next.slug}/`;
+      nextLink.dataset.route = next.slug;
+      nextLink.textContent = `Next: ${next.short} →`;
+      pagerEl.appendChild(nextLink);
+    }
   }
 }
 
