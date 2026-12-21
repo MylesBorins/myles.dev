@@ -257,7 +257,7 @@ a {
   width: 78ch;
   max-width: 100%;
   overflow: hidden;
-  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-family: 'JetBrains Mono', 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
   font-size: clamp(0.3rem, 1.92cqi, 0.9rem);
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0;
@@ -369,7 +369,7 @@ a {
 
 .creator-line {
   margin: 0 0 0.55rem;
-  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-family: 'JetBrains Mono', 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--muted);
@@ -483,7 +483,7 @@ a {
 }
 
 .hub-num {
-  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-family: 'JetBrains Mono', 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
   font-size: 0.76rem;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -500,7 +500,7 @@ a {
   padding: 0.5rem 0.65rem;
   border: 1px dashed var(--border);
   color: var(--fg);
-  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-family: 'JetBrains Mono', 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
   font-size: 0.8rem;
   white-space: pre;
   overflow: hidden;
@@ -516,7 +516,7 @@ a {
 
 .hub-cta {
   margin-top: 0.35rem;
-  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-family: 'JetBrains Mono', 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--link);
@@ -537,7 +537,7 @@ a {
 kbd {
   padding: 0.08rem 0.35rem;
   border: 1px solid var(--border);
-  font-family: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+  font-family: 'JetBrains Mono', 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
   font-size: 0.82em;
 }
 
