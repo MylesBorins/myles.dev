@@ -143,7 +143,12 @@ function drawFrameHeader(grid, left, right = '') {
 }
 
 function findTriggerIndex(timeData) {
-  const limit = Math.floor(timeData.length / 2);
+  const limit = Math.floor(timeData.length * 0.45);
+  let armed = false;
+  for (let i = 1; i < limit; i++) {
+    if (timeData[i] < 118) armed = true;
+    else if (armed && timeData[i - 1] < 128 && timeData[i] >= 128) return i;
+  }
   for (let i = 1; i < limit; i++) {
     if (timeData[i - 1] < 128 && timeData[i] >= 128) return i;
   }
@@ -185,14 +190,16 @@ function renderZeno(state, timeData, freqData, sampleRate = 48000) {
   if (timeData) {
     const hb = createHalfBlock(scopeW, scopeH);
     const start = findTriggerIndex(timeData);
-    const span = Math.min(440, timeData.length - start);
+    // Lock window to ~2.5 cycles of the fundamental so the wave stays rock-steady instead of flickering
+    const cycleSamples = sampleRate / Math.max(35, state.baseFreq || 40);
+    const span = Math.min(timeData.length - start - 1, Math.max(180, Math.round(cycleSamples * 2.5)));
     const midPy = (hb.ph - 1) / 2;
 
     let prevPy = null;
     for (let x = 0; x < scopeW; x++) {
       const idx = start + Math.floor((x / scopeW) * span);
       const sample = (timeData[idx] - 128) / 128;
-      const scaled = Math.max(-1, Math.min(1, sample * 2.15));
+      const scaled = Math.max(-1, Math.min(1, sample * 1.85));
       const py = midPy - scaled * (midPy - 0.5);
       const col = state.hardClip && Math.abs(scaled) > 0.82
         ? 'red'
@@ -489,36 +496,37 @@ function renderRissetRhythm(state) {
   const radarY = 3;
   const radarW = 34;
   const radarH = 14;
-  const hb = createHalfBlock(radarW, radarH);
-  const cx = radarW / 2;
-  const cy = hb.ph / 2;
+  const gcx = radarX + radarW / 2;
+  const gcy = radarY + radarH / 2;
   const pPhase = state.tempoPhase ?? 0;
   const nLayers = state.layers.length || 5;
-  const ringRadius = (i) => 1.8 + ((i + pPhase) / nLayers) * 11.4;
+  // Clean sparse dotted orbits (zero merged white-blob clutter!) expanding smoothly with tempoPhase
+  const ringRadius = (i) => 1.2 + ((i + pPhase) / nLayers) * 5.6;
+
+  // 12 o'clock beat trigger line
+  for (let y = radarY; y < gcy; y++) {
+    setCell(grid, gcx, y, '│', 'dim');
+  }
 
   for (let i = 0; i < state.layers.length; i++) {
     const l = state.layers[i];
     const ry = ringRadius(i);
-    const rx = ry * 1.15;
-    const steps = 64;
-    const ringCol = !l.active ? 'dim' : (l.weight > 0.45 ? 'green' : 'dim');
+    const rx = ry * 2.15;
+    const steps = Math.max(12, Math.round(ry * 7));
+    const ringCol = !l.active ? 'dim' : (l.weight > 0.55 ? 'green' : 'dim');
     for (let s = 0; s < steps; s++) {
       const a = (s / steps) * Math.PI * 2;
-      hbPlot(hb, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, ringCol);
+      setCell(grid, gcx + Math.cos(a) * rx, gcy + Math.sin(a) * ry, '·', ringCol);
     }
   }
-  blitHalfBlock(grid, hb, radarX, radarY);
 
-  // Orbiting beat markers synced to exact audio phase (smoothly expanding with u!)
-  const gcx = radarX + radarW / 2;
-  const gcy = radarY + radarH / 2;
+  // Bright orbiting beat markers synced to exact audio phase
   for (let i = 0; i < state.layers.length; i++) {
     const l = state.layers[i];
-    const r = ringRadius(i);
-    const ry = r / 2;
-    const rx = r * 1.15;
+    const ry = ringRadius(i);
+    const rx = ry * 2.15;
     const a = l.beatPhase * Math.PI * 2 - Math.PI / 2;
-    const ch = !l.active ? '.' : (l.flash > 0.35 ? '*' : (l.weight > 0.35 ? 'O' : 'o'));
+    const ch = !l.active ? '.' : (l.flash > 0.35 ? '█' : (l.weight > 0.35 ? 'O' : 'o'));
     const col = !l.active
       ? 'dim'
       : (l.flash > 0.35 ? (l.lastBeatType === 0 ? 'amber' : 'white') : (l.weight > 0.35 ? 'cyan' : 'dim'));

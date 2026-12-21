@@ -1038,7 +1038,9 @@ function ensureContext() {
 
     analyser = audioCtx.createAnalyser();
     analyser.fftSize = 2048;
-    analyser.smoothingTimeConstant = 0.75;
+    analyser.minDecibels = -85;
+    analyser.maxDecibels = -5;
+    analyser.smoothingTimeConstant = 0.82;
 
     masterGain.connect(analyser);
     masterGain.connect(audioCtx.destination);
