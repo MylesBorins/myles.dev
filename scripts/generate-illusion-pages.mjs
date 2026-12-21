@@ -49,9 +49,16 @@ function renderPage(exhibit = null) {
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:title" content="${esc(pageTitle)}">
   <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="https://myles.dev/images/illusions-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Audio Illusions Workbench on myles.dev showing ASCII visualizers for Zeno's Pitch Paradox and Shepard-Risset Bell">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="${esc(canonical)}">
   <meta name="twitter:title" content="${esc(pageTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="https://myles.dev/images/illusions-og.png">
+  <meta name="twitter:image:alt" content="Audio Illusions Workbench on myles.dev showing ASCII visualizers for Zeno's Pitch Paradox and Shepard-Risset Bell">
   <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
