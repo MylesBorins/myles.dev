@@ -24,7 +24,6 @@ export const EXHIBITS = [
     hint: 'SCROLL OVER THE STAGE OR TOGGLE HARD-CLIP TO HEAR THE SECRET CRUNCH',
     glyph: '═███▀▀███══███▀▀███═  +0.01 Hz/px',
     cardCopy: 'Ten hard-clipped square waves climbing linearly against logarithmic pitch so each octave takes 2x more scrolling.',
-    headphones: false,
     defaults: { pixels: 0, autoClimb: true, hardClip: true },
     science:
       'Like Zeno\'s dichotomy paradox in pitch space, ten square waves spaced 0.1111 Hz apart climb at a flat +0.01 Hz per pixel. Because human pitch is logarithmic, every octave takes twice as much scrolling as the last (4k, 8k, 16k, 32k px) — so it feels endlessly rising while hard-clipping and 1 Hz phase beating morph the crunch.',
@@ -52,13 +51,12 @@ export const EXHIBITS = [
     hint: 'COMPARE CONTINUOUS GLISSANDO VS 12-STEP SCALE, ASCENDING OR DESCENDING',
     glyph: '_..▄▆█▆▄.._  9 octaves @ 311Hz',
     cardCopy: 'Sample-accurate AudioWorklet sine stack gliding endlessly under a fixed Gaussian bell curve with zero wrap clicks.',
-    headphones: false,
     defaults: { mode: 'glissando', direction: 1, rate: 0.08 },
     science:
       'Nine pure sine waves spaced exactly one octave apart (13.75 Hz to 7,040 Hz) glide continuously inside a sample-accurate AudioWorklet with per-partial phase accumulation. A fixed Gaussian loudness envelope centered at 311 Hz keeps the spectral centroid stationary while partials vanish silently at one edge and re-enter at the other.',
     creator: 'Roger N. Shepard (1964, Bell Labs) · Jean-Claude Risset (1969, Bell Labs)',
     history:
-      'Cognitive psychologist Roger Shepard first synthesized the discrete 12-step endless scale at Bell Labs in 1964 on an IBM 7090 mainframe using Max Mathews\'s MUSIC III, proving that pitch has a circular dimension (chroma) separate from pitch height. French composer and physicist Jean-Claude Risset — also at Bell Labs — generalized it in 1969 into a smooth, continuous glissando, an effect later popularized by Koji Kondo (Super Mario 64\'s endless staircase) and Hans Zimmer (Dunkirk).',
+      'Cognitive psychologist Roger Shepard first synthesized the discrete 12-step endless scale at Bell Labs in 1964, demonstrating that pitch has a circular dimension (chroma) separate from pitch height. French composer and physicist Jean-Claude Risset — also at Bell Labs — generalized it in 1969 into a smooth, continuous glissando, an effect later famously used in Super Mario 64\'s endless staircase and Hans Zimmer\'s score for Dunkirk.',
     references: [
       {
         label: 'Shepard, R. N. (1964). "Circularity in Judgments of Relative Pitch." J. Acoust. Soc. Am. 36(12), 2346–2353',
@@ -67,6 +65,10 @@ export const EXHIBITS = [
       {
         label: 'Risset, J.-C. (1969). "Pitch control and pitch paradoxes demonstrated with computer-synthesized sounds." J. Acoust. Soc. Am. 46(1A), 88',
         url: 'https://doi.org/10.1121/1.1973626'
+      },
+      {
+        label: 'Shepard tone — Overview & notable examples in music and film (Wikipedia)',
+        url: 'https://en.wikipedia.org/wiki/Shepard_tone'
       }
     ]
   },
@@ -80,7 +82,6 @@ export const EXHIBITS = [
     hint: 'DRAG THE SPEED SLIDER PAST 20 Hz -- ZERO SYNTH CHEAT, PURE 1.5ms IMPULSES!',
     glyph: '│   │   │ -> ││││││ -> ▀▄█▀▄█ 3:2',
     cardCopy: 'Speed up a 3:2 (or 5:4) polyrhythm until the clicks cross 20 Hz and literally transform into a musical chord before your ears.',
-    headphones: false,
     defaults: { rateHz: 2.5, ratioNum: 3, ratioDen: 2, autoAccel: true },
     science:
       'Rhythm and harmony are the exact same physical phenomenon separated only by speed. Two identical 1.5 ms impulse trains clicking in a 3:2 polyrhythm sound like two drums below ~15 Hz, blur into a low buzz around 20 Hz, and fuse into a genuine Perfect Fifth chord (or Major Third at 5:4!) above 40 Hz — with zero synthetic sine-wave crossfade.',
@@ -112,21 +113,19 @@ export const EXHIBITS = [
     hint: 'LISTEN 5 SECONDS TO FEEL IT RUSH -- CLICK "SOLO 1 LAYER" TO REVEAL THE TRICK!',
     glyph: '(( ( + ) ))  1x 2x 4x 8x 16x >>>',
     cardCopy: 'Five sample-locked rhythmic octaves under a tight Gaussian bell that feel like a runaway train accelerating forever.',
-    headphones: false,
     defaults: { direction: 1, speed: 4.0, pattern: 'pulse', solo: false },
     science:
       'Five sample-locked copies of the exact same rhythm run simultaneously at 1x, 2x, 4x, 8x, and 16x speed under a tight Gaussian loudness bell centered at 130 BPM. Because every beat of a slower layer lands on the exact same microsecond as every second beat of the layer above it, your brain fuses them into one beat that accelerates forever — toggle "Solo 1 Layer" to hear a single layer fade out and restart!',
     creator: 'Jean-Claude Risset (1986)',
     history:
-      'Nearly two decades after creating the continuous Shepard-Risset pitch glissando at Bell Labs, French composer and physicist Jean-Claude Risset introduced its temporal analog in 1986: applying the same bell-curve octave crossfade to tempo instead of frequency so a rhythm accelerates or decelerates endlessly in place. Computer music researcher Dan Stowell (2011) later formalized real-time analytical scheduling for eternal accelerando drum loops.',
+      'Building on his Shepard-Risset pitch glissando from Bell Labs, French composer and physicist Jean-Claude Risset described its temporal analog in 1986: applying the same bell-curve octave crossfade to tempo instead of frequency so a rhythm accelerates or decelerates endlessly in place. Computer music researcher Dan Stowell (2011) later formalized real-time analytical scheduling for eternal accelerando drum loops.',
     references: [
       {
         label: 'Risset, J.-C. (1986). "Pitch and rhythm paradoxes: Comments on \'Auditory paradox based on fractal waveform\'." J. Acoust. Soc. Am. 80(3), 961–962',
         url: 'https://doi.org/10.1121/1.393919'
       },
       {
-        label: 'Stowell, D. (2011). "Scheduling and Composing with Risset Eternal Accelerando Rhythms." Proc. ICMC 2011 (via Risset rhythm overview)',
-        url: 'https://en.wikipedia.org/wiki/Jean-Claude_Risset#Risset_rhythm'
+        label: 'Stowell, D. (2011). "Scheduling and Composing with Risset Eternal Accelerando Rhythms." Proc. ICMC 2011, pp. 474–477'
       }
     ]
   },
@@ -140,7 +139,6 @@ export const EXHIBITS = [
     hint: 'PLAY EACH KEY AND CLICK "I HEARD UP" OR "I HEARD DOWN" TO MAP YOUR FLIP POINT',
     glyph: '[ A ]  ======>  [ D# ]  UP or DOWN?',
     cardCopy: 'Two Shepard tones a half-octave apart — half of listeners swear it goes up, half swear it goes down. Map all 12 keys.',
-    headphones: false,
     defaults: { pitchClass: 9, loop: true },
     science:
       'Because Shepard tones contain every octave equally under a fixed spectral envelope, jumping by an exact tritone (6 semitones — half an octave) is physically neither up nor down. Your brain resolves the ambiguity using an internal pitch template often shaped by your native dialect and vocal range.',
@@ -168,13 +166,12 @@ export const EXHIBITS = [
     hint: 'SLIDE TEMPO OR PITCH GAP UP UNTIL THE GALLOP FRACTURES IN TWO',
     glyph: '█ / █ \\ █  -->  █─█─█  /  █───█',
     cardCopy: 'One galloping A-B-A melody suddenly fractures in your brain into two separate simultaneous rhythms as speed or pitch gap rises.',
-    headphones: false,
     defaults: { rate: 5.5, semitones: 4 },
     science:
       'A repeating A-B-A-(rest) pattern sounds like a single galloping rhythm when A and B are close in pitch or slow. Increase the pitch separation or speed and your auditory system can no longer bind them together, snapping the sequence into two independent streams: A-A-A- and -B---B-.',
     creator: 'George A. Miller & George A. Heise (1950) · Leon van Noorden (1975) · Albert S. Bregman (1990)',
     history:
-      'Centuries before psychoacoustics, J.S. Bach exploited this "implied polyphony" in his solo violin and cello suites (1720s) to make one instrument sound like two interwoven voices. George A. Miller and George A. Heise (1950) first quantified the "trill threshold," Leon van Noorden\'s 1975 Eindhoven dissertation mapped the exact A-B-A-(rest) galloping coherence and fission boundaries recreated here, and Albert S. Bregman unified the field in Auditory Scene Analysis (1990).',
+      'As Albert Bregman notes in Auditory Scene Analysis (1990), Baroque composers like J.S. Bach were already exploiting this "implied polyphony" in solo violin and cello works to make one instrument sound like two interwoven voices. George A. Miller and George A. Heise (1950) first quantified the "trill threshold," Leon van Noorden\'s 1975 Eindhoven dissertation mapped the A-B-A-(rest) galloping coherence and fission boundaries, and Bregman unified the field in 1990.',
     references: [
       {
         label: 'Miller, G. A. & Heise, G. A. (1950). "The trill threshold." J. Acoust. Soc. Am. 22(5), 637–638',

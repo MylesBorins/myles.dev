@@ -11,7 +11,9 @@ function esc(str) {
 }
 
 function renderRefs(references = []) {
-  return references.map((ref) => `            <li><a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label)}</a></li>`).join('\n');
+  return references.map((ref) => (ref.url
+    ? `            <li><a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label)} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>`
+    : `            <li>${esc(ref.label)}</li>`)).join('\n');
 }
 
 function renderHubCards() {
@@ -105,7 +107,6 @@ ${renderHubCards()}
             <p id="exhibit-tagline" class="tagline">${isSubpage ? esc(exhibit.tagline) : ''}</p>
           </div>
           <div class="transport">
-            <span id="headphone-badge" class="badge"${isSubpage && exhibit.headphones ? '' : ' hidden'}>Headphones recommended</span>
             <button id="play-btn" class="play-btn" type="button">▶ PLAY</button>
           </div>
         </section>

@@ -213,15 +213,6 @@ a {
   flex: 0 0 auto;
 }
 
-.badge {
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 0.35rem 0.65rem;
-  border: 2px dashed var(--border);
-  color: var(--fg);
-  white-space: nowrap;
-}
-
 .play-btn {
   font-family: inherit;
   font-size: 1.05rem;

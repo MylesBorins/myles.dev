@@ -49,7 +49,6 @@ const scienceEl = document.getElementById('exhibit-science');
 const creatorEl = document.getElementById('exhibit-creator');
 const historyEl = document.getElementById('exhibit-history');
 const refsEl = document.getElementById('exhibit-refs');
-const badgeEl = document.getElementById('headphone-badge');
 const playBtn = document.getElementById('play-btn');
 const asciiStage = document.getElementById('ascii-stage');
 const crtFrame = document.getElementById('crt-frame');
@@ -639,16 +638,26 @@ function applyRoute(slug) {
     refsEl.replaceChildren();
     for (const ref of (target.references || [])) {
       const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = ref.url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = ref.label;
-      li.appendChild(a);
+      if (ref.url) {
+        const a = document.createElement('a');
+        a.href = ref.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = `${ref.label} `;
+        const arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↗';
+        const sr = document.createElement('span');
+        sr.className = 'visually-hidden';
+        sr.textContent = ' (opens in a new tab)';
+        a.append(arrow, sr);
+        li.appendChild(a);
+      } else {
+        li.textContent = ref.label;
+      }
       refsEl.appendChild(li);
     }
   }
-  badgeEl.hidden = !target.headphones;
 
   renderNavAndPager();
   renderControls();

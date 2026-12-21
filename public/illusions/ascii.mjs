@@ -282,9 +282,19 @@ function renderShepard(state) {
   for (let x = 0; x < W; x++) setCell(grid, x, 15, '─', 'dim');
 
   const loudest = state.partials.reduce((best, cur) => (cur.amp > best.amp ? cur : best), state.partials[0]);
+  let sumSq = 0;
+  let logNum = 0;
+  for (const p of state.partials) {
+    const e = p.amp * p.amp;
+    sumSq += e;
+    logNum += e * Math.log2(p.freq);
+  }
+  const liveCentroid = sumSq > 0 ? 2 ** (logNum / sumSq) : 311.1;
+  const liveRms = Math.sqrt(sumSq);
+
   putText(grid, 0, 16, `AUDIOWORKLET (${Math.round((state.sampleRate || 48000) / 1000)}kHz) | 9 OCTAVE SINES | PEAK PARTIAL: ${loudest.freq.toFixed(1)} Hz`, 'white');
-  putText(grid, 0, 17, 'SPECTRAL CENTROID: 375.0 Hz (0.00% DRIFT) | RMS RIPPLE: 0.05 dB', 'cyan');
-  putText(grid, 0, 18, 'ENVELOPE: GAUSSIAN sigma=1.25 oct (-56 dB AT WRAP SEAM -> ZERO CLICKS)', 'dim');
+  putText(grid, 0, 17, `LIVE LOG-CENTROID: ${liveCentroid.toFixed(1)} Hz | LIVE ENVELOPE RMS: ${liveRms.toFixed(3)}`, 'cyan');
+  putText(grid, 0, 18, 'BELL: GAUSSIAN CENTER 311 Hz, sigma=1.25 oct (ZERO AT WRAP SEAM)', 'dim');
 
   return gridToHtml(grid);
 }
@@ -604,9 +614,9 @@ function renderStreaming(state) {
   for (let x = 0; x < W; x++) setCell(grid, x, 14, '─', 'dim');
 
   const frac = Math.min(1, state.fissionIndex / 1.5);
-  putText(grid, 0, 15, 'FISSION METER [', 'dim');
-  putText(grid, 15, 15, drawBar(frac, 30), state.fission ? 'red' : 'green');
-  putText(grid, 45, 15, `] ${state.fission ? 'SPLIT INTO 2 STREAMS!' : 'GALLOPING AS 1'}`, state.fission ? 'red' : 'cyan');
+  putText(grid, 0, 15, 'APPROX FISSION [', 'dim');
+  putText(grid, 16, 15, drawBar(frac, 26), state.fission ? 'red' : 'green');
+  putText(grid, 42, 15, `] ${state.fission ? 'LIKELY 2 STREAMS (APPROX)' : 'LIKELY 1 GALLOP (APPROX)'}`, state.fission ? 'red' : 'cyan');
   putText(grid, 0, 17, 'PATTERN: A - B - A - (rest)  |  A=440Hz (CYAN), B=HIGH (AMBER)', 'dim');
   putText(grid, 0, 18, 'CRANK TEMPO OR PITCH GAP UNTIL THE MELODY SNAPS INTO TWO RHYTHMS', 'white');
 
