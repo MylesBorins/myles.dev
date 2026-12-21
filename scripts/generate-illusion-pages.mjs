@@ -10,9 +10,9 @@ function esc(str) {
     .replaceAll('"', '&quot;');
 }
 
-function renderHubCards(prefix) {
+function renderHubCards() {
   return EXHIBITS.map((ex) => `          <li>
-            <a class="hub-card" href="${prefix}${ex.slug}/" data-route="${ex.slug}">
+            <a class="hub-card" href="/illusions/${ex.slug}/" data-route="${ex.slug}">
               <span class="hub-num">${esc(ex.num)}</span>
               <h2>${esc(ex.title)}</h2>
               <pre class="hub-glyph" aria-hidden="true">${esc(ex.glyph)}</pre>
@@ -24,9 +24,9 @@ function renderHubCards(prefix) {
 
 function renderPage(exhibit = null) {
   const isSubpage = Boolean(exhibit);
-  const assetPrefix = isSubpage ? '../' : './';
-  const rootHref = isSubpage ? '../../' : '../';
-  const hubHref = isSubpage ? '../' : './';
+  const assetPrefix = '/illusions/';
+  const rootHref = '/';
+  const hubHref = '/illusions/';
 
   const pageTitle = isSubpage
     ? `${exhibit.title} | Audio Illusions | myles.dev`
@@ -86,7 +86,7 @@ function renderPage(exhibit = null) {
 
         <nav aria-label="Audio illusion exhibits">
           <ul class="hub-grid">
-${renderHubCards(assetPrefix)}
+${renderHubCards()}
           </ul>
         </nav>
       </div>
