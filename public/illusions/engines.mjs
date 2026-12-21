@@ -212,7 +212,7 @@ function createShepardEngine(ctx, output, initialParams) {
       gain.gain.linearRampToValueAtTime(0.95, t + 0.04);
     }).catch(() => {
       shepardWorkletPromise = null;
-      workletError = 'AUDIO WORKLET FAILED TO LOAD — TRY RELOADING OVER HTTPS/LOCALHOST';
+      workletError = 'AUDIO WORKLET FAILED TO LOAD. TRY RELOADING OVER HTTPS/LOCALHOST';
     });
   } else {
     workletError = 'AUDIO WORKLET REQUIRES HTTPS OR LOCALHOST';
@@ -324,7 +324,7 @@ function createRhythmPitchEngine(ctx, output, initialParams) {
       gain.gain.linearRampToValueAtTime(0.95, t + 0.03);
     }).catch(() => {
       rhythmWorkletPromise = null;
-      workletError = 'AUDIO WORKLET FAILED TO LOAD — TRY RELOADING OVER HTTPS/LOCALHOST';
+      workletError = 'AUDIO WORKLET FAILED TO LOAD. TRY RELOADING OVER HTTPS/LOCALHOST';
     });
   } else {
     workletError = 'AUDIO WORKLET REQUIRES HTTPS OR LOCALHOST';

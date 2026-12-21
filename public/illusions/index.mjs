@@ -423,7 +423,7 @@ function renderControls() {
       if (downBtn) downBtn.classList.toggle('active', curVote === 'down');
       if (noteEl) {
         noteEl.textContent = curVote
-          ? `Logged ${pairLabel}: ${curVote === 'up' ? '↑ UP' : '↓ DOWN'} (${logged}/12 pairs logged — click "Next Key →" to test another!)`
+          ? `Logged ${pairLabel}: ${curVote === 'up' ? '↑ UP' : '↓ DOWN'} (${logged}/12 pairs logged. Click "Next Key →" to test another!)`
           : `Listen to ${pairLabel}, then click "I heard ↑ UP" or "I heard ↓ DOWN" to log your perception (${logged}/12 pairs logged).`;
       }
     };
